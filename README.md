@@ -6,6 +6,9 @@
 
 👉 **Landing page:** https://m0st8fa.github.io/Bugnitive/
 
+[![X / Twitter](https://img.shields.io/badge/X-@m0stafax065-111111?logo=x&logoColor=white)](https://x.com/m0stafax065)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Mostafa%20Waleed-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mostafa-waleed99/)
+
 ---
 
 ## Components
@@ -34,14 +37,6 @@ A modular, self-improving library of **Claude Code skills** for recon, vulnerabi
 
 ---
 
-## Suggested GitHub topics
-
-Set these on the repository (Settings → Topics):
-
-`bug-bounty` · `pentesting` · `web-security` · `appsec` · `methodology` · `recon`
-
----
-
 ## Releases
 
 Downloadable bundles are published as GitHub Releases (see the [landing page](https://m0st8fa.github.io/Bugnitive/) buttons):
@@ -51,8 +46,6 @@ Downloadable bundles are published as GitHub Releases (see the [landing page](ht
 | Methodology | `methodology-v1.0` | `methodology.zip` |
 | Recon Script | `recon-v1.0` | `recon.zip` |
 | Claude / AI Skills | `skills-v1.0` | `skills.zip` |
-
-Maintainers build and publish all three with [`scripts/release.sh`](scripts/release.sh).
 
 ---
 

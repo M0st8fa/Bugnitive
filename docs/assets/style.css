@@ -121,8 +121,24 @@ a:hover { text-decoration: underline; }
 ul.md-list { list-style: none; padding-left: 0; margin: .25rem 0; }
 ul.md-list li { padding: .15rem 0; }
 ul.md-list li.sub { padding-left: 1.75rem; font-size: .92em; color: var(--muted); }
-ul.md-list label { display: inline-flex; gap: .55rem; align-items: baseline; cursor: default; }
-ul.md-list input[type=checkbox] { margin: 0; accent-color: var(--accent); transform: translateY(1px); }
+ul.md-list label { display: inline-flex; gap: .55rem; align-items: baseline; cursor: pointer; }
+ul.md-list input[type=checkbox] { margin: 0; accent-color: var(--accent); transform: translateY(1px); cursor: pointer; }
+ul.md-list label:has(input:checked) { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--ok); text-decoration-thickness: 2px; }
+ul.md-list label:has(input:checked) a { color: var(--muted); }
+
+/* Checklist progress toolbar (injected by script) */
+.checklist-toolbar { display: flex; flex-direction: column; gap: .5rem; margin: 0 0 1.25rem; }
+.progress { height: 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
+.progress-bar { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .25s ease; }
+.progress-meta { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.progress-count { font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.checklist-reset {
+  font: inherit; font-size: .78rem; cursor: pointer; line-height: 1;
+  background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px; padding: .3rem .75rem;
+  transition: border-color .15s ease, color .15s ease;
+}
+.checklist-reset:hover { border-color: var(--accent); color: var(--accent); }
 code {
   background: var(--code-bg); padding: .12em .4em; border-radius: 5px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .85em;

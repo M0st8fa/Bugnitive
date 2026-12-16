@@ -70,166 +70,166 @@
 <hr>
 <h2>Phase 0 — Scope &amp; Preparation</h2>
 <ul class="md-list">
-<li><label><input type="checkbox" disabled> Confirm the target is in scope and read the program/engagement rules</label></li>
-<li><label><input type="checkbox" disabled> Record allowed domains, excluded paths, and testing constraints (rate limits, no-DoS, PII handling)</label></li>
-<li><label><input type="checkbox" disabled> Set up proxy (Burp/ZAP), interception, and logging to an evidence folder</label></li>
-<li><label><input type="checkbox" disabled> Create at least <strong>two</strong> low-privilege accounts + (if possible) one higher-privilege account for access-control testing</label></li>
-<li><label><input type="checkbox" disabled> Establish an out-of-band callback host (Burp Collaborator / interactsh) for blind findings</label></li>
+<li><label><input type="checkbox"> Confirm the target is in scope and read the program/engagement rules</label></li>
+<li><label><input type="checkbox"> Record allowed domains, excluded paths, and testing constraints (rate limits, no-DoS, PII handling)</label></li>
+<li><label><input type="checkbox"> Set up proxy (Burp/ZAP), interception, and logging to an evidence folder</label></li>
+<li><label><input type="checkbox"> Create at least <strong>two</strong> low-privilege accounts + (if possible) one higher-privilege account for access-control testing</label></li>
+<li><label><input type="checkbox"> Establish an out-of-band callback host (Burp Collaborator / interactsh) for blind findings</label></li>
 </ul>
 <hr>
 <h2>Phase 1 — Reconnaissance &amp; Attack-Surface Mapping</h2>
 <p>Automate this phase with the bundled <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/recon/README.md">recon script</a></strong>.</p>
 <ul class="md-list">
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Subdomain_Takeover.md">Subdomain Takeover</a></strong> — enumerate subdomains, flag dangling CNAMEs / unclaimed services</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Enumerate subdomains (passive + active) and resolve DNS</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Check each CNAME target for <code>NXDOMAIN</code> / unclaimed-service fingerprints</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Confirm claimability without abusing in-scope assets</label></li>
-<li><label><input type="checkbox" disabled> Map all hosts, ports, technologies, and virtual hosts</label></li>
-<li><label><input type="checkbox" disabled> Crawl + spider the app; capture every endpoint, parameter, and state-changing action</label></li>
-<li><label><input type="checkbox" disabled> Harvest endpoints and secrets from JavaScript bundles and source maps</label></li>
-<li><label><input type="checkbox" disabled> Catalog authentication surfaces, upload points, redirects, and admin areas for later phases</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Subdomain_Takeover.md">Subdomain Takeover</a></strong> — enumerate subdomains, flag dangling CNAMEs / unclaimed services</label></li>
+<li class="sub"><label><input type="checkbox"> Enumerate subdomains (passive + active) and resolve DNS</label></li>
+<li class="sub"><label><input type="checkbox"> Check each CNAME target for <code>NXDOMAIN</code> / unclaimed-service fingerprints</label></li>
+<li class="sub"><label><input type="checkbox"> Confirm claimability without abusing in-scope assets</label></li>
+<li><label><input type="checkbox"> Map all hosts, ports, technologies, and virtual hosts</label></li>
+<li><label><input type="checkbox"> Crawl + spider the app; capture every endpoint, parameter, and state-changing action</label></li>
+<li><label><input type="checkbox"> Harvest endpoints and secrets from JavaScript bundles and source maps</label></li>
+<li><label><input type="checkbox"> Catalog authentication surfaces, upload points, redirects, and admin areas for later phases</label></li>
 </ul>
 <hr>
 <h2>Phase 2 — Configuration, Deployment &amp; Infrastructure</h2>
 <ul class="md-list">
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Host_Header_Injection.md">Host Header Injection</a></strong> — password-reset poisoning, cache, routing abuse</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test <code>Host</code>, <code>X-Forwarded-Host</code>, and duplicate Host headers</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Check password-reset / absolute-URL generation for host reflection</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Request_Smuggling.md">HTTP Request Smuggling</a></strong> — front-end/back-end desync</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Probe CL.TE / TE.CL / H2.CL / H2.TE with differential confirmation</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Caching.md">Web Cache Poisoning &amp; Deception</a></strong> — unkeyed inputs, cache-key discrepancies</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Identify cached responses and unkeyed headers (Param Miner)</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test cache-key normalization and static-extension deception</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Debug_Information.md">Debug Information Exposure</a></strong> — stack traces, actuators, source maps, <code>.git</code></label></li>
-<li class="sub"><label><input type="checkbox" disabled> Probe framework debug/actuator endpoints and backup/VCS files</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/CORS.md">CORS Misconfiguration</a></strong> — origin-reflection + credentials</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test origin reflection, <code>null</code> origin, and subdomain trust (only report credentialed reflection)</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Host_Header_Injection.md">Host Header Injection</a></strong> — password-reset poisoning, cache, routing abuse</label></li>
+<li class="sub"><label><input type="checkbox"> Test <code>Host</code>, <code>X-Forwarded-Host</code>, and duplicate Host headers</label></li>
+<li class="sub"><label><input type="checkbox"> Check password-reset / absolute-URL generation for host reflection</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Request_Smuggling.md">HTTP Request Smuggling</a></strong> — front-end/back-end desync</label></li>
+<li class="sub"><label><input type="checkbox"> Probe CL.TE / TE.CL / H2.CL / H2.TE with differential confirmation</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Caching.md">Web Cache Poisoning &amp; Deception</a></strong> — unkeyed inputs, cache-key discrepancies</label></li>
+<li class="sub"><label><input type="checkbox"> Identify cached responses and unkeyed headers (Param Miner)</label></li>
+<li class="sub"><label><input type="checkbox"> Test cache-key normalization and static-extension deception</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Debug_Information.md">Debug Information Exposure</a></strong> — stack traces, actuators, source maps, <code>.git</code></label></li>
+<li class="sub"><label><input type="checkbox"> Probe framework debug/actuator endpoints and backup/VCS files</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/CORS.md">CORS Misconfiguration</a></strong> — origin-reflection + credentials</label></li>
+<li class="sub"><label><input type="checkbox"> Test origin reflection, <code>null</code> origin, and subdomain trust (only report credentialed reflection)</label></li>
 </ul>
 <hr>
 <h2>Phase 3 — Authentication</h2>
 <ul class="md-list">
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Authentication.md">Authentication</a></strong> — login, password policy, enumeration, reset flows</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test username enumeration (timing + message differences)</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test password reset token strength, reuse, and leakage</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Two_FA_Bypass.md">Two-Factor / MFA Bypass</a></strong> — OTP reuse, response tampering, backup-code abuse</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Brute-force / reuse OTP; test "remember device" and flow skipping</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/OAuth.md">OAuth</a></strong> — <code>redirect_uri</code>, <code>state</code>, token leakage, account linking</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test <code>redirect_uri</code> validation and <code>state</code>/CSRF on the callback</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/JWT.md">JWT Attacks</a></strong> — <code>alg:none</code>, algorithm confusion, weak secrets, <code>kid</code>/<code>jku</code></label></li>
-<li class="sub"><label><input type="checkbox" disabled> Decode and test signature-validation bypasses</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Account_Takeover.md">Account Takeover</a></strong> — end-to-end ATO chains</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Combine reset/OAuth/IDOR/2FA findings into a full ATO proof</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Rate_Limit.md">Rate Limiting</a></strong> — brute-force protection on auth endpoints</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test login/OTP/reset endpoints for missing or bypassable limits</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Authentication.md">Authentication</a></strong> — login, password policy, enumeration, reset flows</label></li>
+<li class="sub"><label><input type="checkbox"> Test username enumeration (timing + message differences)</label></li>
+<li class="sub"><label><input type="checkbox"> Test password reset token strength, reuse, and leakage</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Two_FA_Bypass.md">Two-Factor / MFA Bypass</a></strong> — OTP reuse, response tampering, backup-code abuse</label></li>
+<li class="sub"><label><input type="checkbox"> Brute-force / reuse OTP; test "remember device" and flow skipping</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/OAuth.md">OAuth</a></strong> — <code>redirect_uri</code>, <code>state</code>, token leakage, account linking</label></li>
+<li class="sub"><label><input type="checkbox"> Test <code>redirect_uri</code> validation and <code>state</code>/CSRF on the callback</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/JWT.md">JWT Attacks</a></strong> — <code>alg:none</code>, algorithm confusion, weak secrets, <code>kid</code>/<code>jku</code></label></li>
+<li class="sub"><label><input type="checkbox"> Decode and test signature-validation bypasses</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Account_Takeover.md">Account Takeover</a></strong> — end-to-end ATO chains</label></li>
+<li class="sub"><label><input type="checkbox"> Combine reset/OAuth/IDOR/2FA findings into a full ATO proof</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Rate_Limit.md">Rate Limiting</a></strong> — brute-force protection on auth endpoints</label></li>
+<li class="sub"><label><input type="checkbox"> Test login/OTP/reset endpoints for missing or bypassable limits</label></li>
 </ul>
 <hr>
 <h2>Phase 4 — Session Management</h2>
 <ul class="md-list">
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Session_Management.md">Session Management</a></strong> — token strength, cookie flags, invalidation</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Verify <code>HttpOnly</code> / <code>Secure</code> / <code>SameSite</code> on every session-setting endpoint</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test invalidation on logout, password change, and email change</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test session fixation and concurrent-session handling</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/CSRF.md">CSRF</a></strong> — token presence, validation, SameSite gaps</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Remove/replace token; test method and content-type swaps</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Session_Management.md">Session Management</a></strong> — token strength, cookie flags, invalidation</label></li>
+<li class="sub"><label><input type="checkbox"> Verify <code>HttpOnly</code> / <code>Secure</code> / <code>SameSite</code> on every session-setting endpoint</label></li>
+<li class="sub"><label><input type="checkbox"> Test invalidation on logout, password change, and email change</label></li>
+<li class="sub"><label><input type="checkbox"> Test session fixation and concurrent-session handling</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/CSRF.md">CSRF</a></strong> — token presence, validation, SameSite gaps</label></li>
+<li class="sub"><label><input type="checkbox"> Remove/replace token; test method and content-type swaps</label></li>
 </ul>
 <hr>
 <h2>Phase 5 — Authorization &amp; Access Control</h2>
 <ul class="md-list">
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Broken_Access_Control.md">Broken Access Control</a></strong> — horizontal + vertical, method/path tricks</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test unauthenticated, horizontal, and vertical access to every function</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test HTTP-method switching and path/URL manipulation</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/IDOR.md">IDOR</a></strong> — object-reference swapping across all locations</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Swap IDs (path, query, body, header); test encoding/HPP/array-wrapping</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test older API versions and bulk/export endpoints</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Mass_Assignment.md">Mass Assignment</a></strong> — privilege/field injection</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Add <code>role</code>/<code>isAdmin</code>/nested fields to create &amp; update requests</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Broken_Access_Control.md">Broken Access Control</a></strong> — horizontal + vertical, method/path tricks</label></li>
+<li class="sub"><label><input type="checkbox"> Test unauthenticated, horizontal, and vertical access to every function</label></li>
+<li class="sub"><label><input type="checkbox"> Test HTTP-method switching and path/URL manipulation</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/IDOR.md">IDOR</a></strong> — object-reference swapping across all locations</label></li>
+<li class="sub"><label><input type="checkbox"> Swap IDs (path, query, body, header); test encoding/HPP/array-wrapping</label></li>
+<li class="sub"><label><input type="checkbox"> Test older API versions and bulk/export endpoints</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Mass_Assignment.md">Mass Assignment</a></strong> — privilege/field injection</label></li>
+<li class="sub"><label><input type="checkbox"> Add <code>role</code>/<code>isAdmin</code>/nested fields to create &amp; update requests</label></li>
 </ul>
 <hr>
 <h2>Phase 6 — Input Validation &amp; Injection</h2>
 <ul class="md-list">
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/SQL_Injection.md">SQL Injection</a></strong> — error/boolean/time/UNION/OOB</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Probe every parameter; confirm with error, boolean, or time differentials</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/NoSQL_Injection.md">NoSQL Injection</a></strong> — operator injection (<code>$ne</code>/<code>$regex</code>/<code>$where</code>)</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Flip string params to operator objects; test auth bypass + blind extraction</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/CRLF_Injection.md">CRLF Injection</a></strong> — header injection / response splitting</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Inject <code>%0d%0a</code> into header-reflecting params; test cookie/XSS/cache impact</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Prototype_Pollution.md">Prototype Pollution</a></strong> — <code>__proto__</code>/<code>constructor</code> → gadget</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Pollute a marker (client + server); find a gadget → DOM XSS / RCE / bypass</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Command_Injection.md">Command Injection</a></strong> — OS command execution</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test shell metacharacters and OOB confirmation on exec-like features</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/SSTI.md">SSTI</a></strong> — template-engine injection → RCE</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Inject polyglot probes; identify engine; attempt sandboxed escape</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/XXE.md">XXE</a></strong> — XML external entities, file read, SSRF</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test XML/SVG/DOCX parsers for entity expansion and OOB</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/LDAP_Injection.md">LDAP Injection</a></strong> — directory-query injection</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test auth filters and search fields with LDAP metacharacters</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Path_Traversal.md">Path Traversal</a></strong> — directory traversal / file read</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test file/download/template params with traversal + encoding tricks</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/File_Upload.md">File Upload</a></strong> — unrestricted upload → XSS/RCE</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test extension/content-type/magic-byte bypasses and upload-path access</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/SQL_Injection.md">SQL Injection</a></strong> — error/boolean/time/UNION/OOB</label></li>
+<li class="sub"><label><input type="checkbox"> Probe every parameter; confirm with error, boolean, or time differentials</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/NoSQL_Injection.md">NoSQL Injection</a></strong> — operator injection (<code>$ne</code>/<code>$regex</code>/<code>$where</code>)</label></li>
+<li class="sub"><label><input type="checkbox"> Flip string params to operator objects; test auth bypass + blind extraction</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/CRLF_Injection.md">CRLF Injection</a></strong> — header injection / response splitting</label></li>
+<li class="sub"><label><input type="checkbox"> Inject <code>%0d%0a</code> into header-reflecting params; test cookie/XSS/cache impact</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Prototype_Pollution.md">Prototype Pollution</a></strong> — <code>__proto__</code>/<code>constructor</code> → gadget</label></li>
+<li class="sub"><label><input type="checkbox"> Pollute a marker (client + server); find a gadget → DOM XSS / RCE / bypass</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Command_Injection.md">Command Injection</a></strong> — OS command execution</label></li>
+<li class="sub"><label><input type="checkbox"> Test shell metacharacters and OOB confirmation on exec-like features</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/SSTI.md">SSTI</a></strong> — template-engine injection → RCE</label></li>
+<li class="sub"><label><input type="checkbox"> Inject polyglot probes; identify engine; attempt sandboxed escape</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/XXE.md">XXE</a></strong> — XML external entities, file read, SSRF</label></li>
+<li class="sub"><label><input type="checkbox"> Test XML/SVG/DOCX parsers for entity expansion and OOB</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/LDAP_Injection.md">LDAP Injection</a></strong> — directory-query injection</label></li>
+<li class="sub"><label><input type="checkbox"> Test auth filters and search fields with LDAP metacharacters</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Path_Traversal.md">Path Traversal</a></strong> — directory traversal / file read</label></li>
+<li class="sub"><label><input type="checkbox"> Test file/download/template params with traversal + encoding tricks</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/File_Upload.md">File Upload</a></strong> — unrestricted upload → XSS/RCE</label></li>
+<li class="sub"><label><input type="checkbox"> Test extension/content-type/magic-byte bypasses and upload-path access</label></li>
 </ul>
 <hr>
 <h2>Phase 7 — Server-Side Request &amp; Resource Abuse</h2>
 <ul class="md-list">
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/SSRF.md">SSRF</a></strong> — internal access, cloud metadata, blind SSRF</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test URL/webhook/import fields; attempt cloud-metadata and OOB</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Resource_Exhaustion.md">Resource Exhaustion</a></strong> — algorithmic / memory amplification (non-volumetric)</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test expensive operations, large payloads, and amplification vectors in scope</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/SSRF.md">SSRF</a></strong> — internal access, cloud metadata, blind SSRF</label></li>
+<li class="sub"><label><input type="checkbox"> Test URL/webhook/import fields; attempt cloud-metadata and OOB</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Resource_Exhaustion.md">Resource Exhaustion</a></strong> — algorithmic / memory amplification (non-volumetric)</label></li>
+<li class="sub"><label><input type="checkbox"> Test expensive operations, large payloads, and amplification vectors in scope</label></li>
 </ul>
 <hr>
 <h2>Phase 8 — Business Logic &amp; Workflow</h2>
 <ul class="md-list">
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Business_Logic.md">Business Logic</a></strong> — workflow and state-machine abuse</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Map multi-step flows; skip/replay/reorder steps</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Payment_Logic.md">Payment Logic</a></strong> — price/quantity/currency manipulation <em>(test mode only)</em></label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test negative/zero/rounding/currency tampering against server totals</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Coupon_Logic.md">Coupon Logic</a></strong> — stacking, replay, race</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test coupon reuse, stacking, and parallel application</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Race_Conditions.md">Race Conditions</a></strong> — limit-overrun via timing windows</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Single-packet / last-byte-sync parallel requests on limited actions</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Review_Comment_Abuse.md">Review / Comment Abuse</a></strong> — integrity of user-generated content</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test review eligibility, ownership, and rating manipulation</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Business_Logic.md">Business Logic</a></strong> — workflow and state-machine abuse</label></li>
+<li class="sub"><label><input type="checkbox"> Map multi-step flows; skip/replay/reorder steps</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Payment_Logic.md">Payment Logic</a></strong> — price/quantity/currency manipulation <em>(test mode only)</em></label></li>
+<li class="sub"><label><input type="checkbox"> Test negative/zero/rounding/currency tampering against server totals</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Coupon_Logic.md">Coupon Logic</a></strong> — stacking, replay, race</label></li>
+<li class="sub"><label><input type="checkbox"> Test coupon reuse, stacking, and parallel application</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Race_Conditions.md">Race Conditions</a></strong> — limit-overrun via timing windows</label></li>
+<li class="sub"><label><input type="checkbox"> Single-packet / last-byte-sync parallel requests on limited actions</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Review_Comment_Abuse.md">Review / Comment Abuse</a></strong> — integrity of user-generated content</label></li>
+<li class="sub"><label><input type="checkbox"> Test review eligibility, ownership, and rating manipulation</label></li>
 </ul>
 <hr>
 <h2>Phase 9 — Client-Side</h2>
 <ul class="md-list">
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/XSS.md">XSS</a></strong> — reflected, stored, DOM, blind</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test every input/context; use DOM Invader and blind-XSS callbacks</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/DOM_Clobbering.md">DOM Clobbering</a></strong> — <code>id</code>/<code>name</code> shadowing of JS globals</label></li>
-<li class="sub"><label><input type="checkbox" disabled> When <code>&lt;script&gt;</code> is filtered, clobber a config/flag into a sink (script-less XSS)</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Client_Side_Path_Traversal.md">Client-Side Path Traversal</a></strong> — CSPT / CSPT2CSRF</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Inject <code>../</code> into front-end-built request paths; chain GET→POST for CSRF</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Clickjacking.md">Clickjacking</a></strong> — UI redress on sensitive actions</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Check <code>frame-ancestors</code>/XFO per sensitive page; PoC a framed state change</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Open_Redirect.md">Open Redirect</a></strong> — redirect-param abuse (chains with OAuth/SSRF)</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test redirect/return/next params with bypass encodings</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/XSS.md">XSS</a></strong> — reflected, stored, DOM, blind</label></li>
+<li class="sub"><label><input type="checkbox"> Test every input/context; use DOM Invader and blind-XSS callbacks</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/DOM_Clobbering.md">DOM Clobbering</a></strong> — <code>id</code>/<code>name</code> shadowing of JS globals</label></li>
+<li class="sub"><label><input type="checkbox"> When <code>&lt;script&gt;</code> is filtered, clobber a config/flag into a sink (script-less XSS)</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Client_Side_Path_Traversal.md">Client-Side Path Traversal</a></strong> — CSPT / CSPT2CSRF</label></li>
+<li class="sub"><label><input type="checkbox"> Inject <code>../</code> into front-end-built request paths; chain GET→POST for CSRF</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Clickjacking.md">Clickjacking</a></strong> — UI redress on sensitive actions</label></li>
+<li class="sub"><label><input type="checkbox"> Check <code>frame-ancestors</code>/XFO per sensitive page; PoC a framed state change</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Open_Redirect.md">Open Redirect</a></strong> — redirect-param abuse (chains with OAuth/SSRF)</label></li>
+<li class="sub"><label><input type="checkbox"> Test redirect/return/next params with bypass encodings</label></li>
 </ul>
 <hr>
 <h2>Phase 10 — API &amp; Modern Web</h2>
 <ul class="md-list">
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/API_Testing.md">API Testing</a></strong> — REST method/verb/version flaws</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test undocumented endpoints, verbs, versions, and object-level auth</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/GraphQL.md">GraphQL</a></strong> — introspection, batching, nested auth</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test introspection, alias/batching abuse, and field-level authorization</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/WebSocket.md">WebSocket Security</a></strong> — CSWSH, per-message authz, injection</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test handshake origin/CSRF (CSWSH), cross-user messages, and message injection</label></li>
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Web_LLM_Attacks.md">Web LLM Attacks</a></strong> — prompt injection, tool abuse, data exfil</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Test prompt injection, indirect injection, and excessive agency/tool access</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/API_Testing.md">API Testing</a></strong> — REST method/verb/version flaws</label></li>
+<li class="sub"><label><input type="checkbox"> Test undocumented endpoints, verbs, versions, and object-level auth</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/GraphQL.md">GraphQL</a></strong> — introspection, batching, nested auth</label></li>
+<li class="sub"><label><input type="checkbox"> Test introspection, alias/batching abuse, and field-level authorization</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/WebSocket.md">WebSocket Security</a></strong> — CSWSH, per-message authz, injection</label></li>
+<li class="sub"><label><input type="checkbox"> Test handshake origin/CSRF (CSWSH), cross-user messages, and message injection</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Web_LLM_Attacks.md">Web LLM Attacks</a></strong> — prompt injection, tool abuse, data exfil</label></li>
+<li class="sub"><label><input type="checkbox"> Test prompt injection, indirect injection, and excessive agency/tool access</label></li>
 </ul>
 <hr>
 <h2>Phase 11 — Information Disclosure</h2>
 <ul class="md-list">
-<li><label><input type="checkbox" disabled> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Information_Disclosure.md">Information Disclosure</a></strong> — sensitive files, headers, over-fetch</label></li>
-<li class="sub"><label><input type="checkbox" disabled> Check error verbosity, sensitive paths, JS secrets, and API over-fetch</label></li>
+<li><label><input type="checkbox"> <strong><a href="https://github.com/M0st8fa/Bugnitive/blob/main/methodology/Information_Disclosure.md">Information Disclosure</a></strong> — sensitive files, headers, over-fetch</label></li>
+<li class="sub"><label><input type="checkbox"> Check error verbosity, sensitive paths, JS secrets, and API over-fetch</label></li>
 </ul>
 <hr>
 <h2>Phase 12 — Reporting</h2>
 <ul class="md-list">
-<li><label><input type="checkbox" disabled> Reproduce each finding from a clean session with minimal steps</label></li>
-<li><label><input type="checkbox" disabled> Capture evidence (requests/responses, screenshots, PoC) — avoid destructive payloads</label></li>
-<li><label><input type="checkbox" disabled> Assess real impact and build chains where findings combine (see each file's <em>Chaining Opportunities</em>)</label></li>
-<li><label><input type="checkbox" disabled> Rate severity (CVSS / program VRT) and write clear remediation guidance</label></li>
-<li><label><input type="checkbox" disabled> Submit within program rules; retest after fixes</label></li>
+<li><label><input type="checkbox"> Reproduce each finding from a clean session with minimal steps</label></li>
+<li><label><input type="checkbox"> Capture evidence (requests/responses, screenshots, PoC) — avoid destructive payloads</label></li>
+<li><label><input type="checkbox"> Assess real impact and build chains where findings combine (see each file's <em>Chaining Opportunities</em>)</label></li>
+<li><label><input type="checkbox"> Rate severity (CVSS / program VRT) and write clear remediation guidance</label></li>
+<li><label><input type="checkbox"> Submit within program rules; retest after fixes</label></li>
 </ul>
 <hr>
 <p><em>Part of <a href="https://github.com/M0st8fa/Bugnitive">Bugnitive</a>. Detailed methodology lives in this folder; automation in <a href="https://github.com/M0st8fa/Bugnitive/blob/main/recon/README.md"><code>recon/</code></a>; Claude/AI skills in <a href="https://github.com/M0st8fa/Bugnitive/blob/main/skills/README.md"><code>skills/</code></a>.</em></p>
@@ -244,6 +244,9 @@
       </a>
       <a href="https://www.linkedin.com/in/mostafa-waleed99/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn">
         <svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.8 0 0 .78 0 1.74v20.52C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.74V1.74C24 .78 23.2 0 22.22 0Z"/></svg>
+      </a>
+      <a href="https://x.com/m0stafax065" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) profile" title="X">
+        <svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
       </a>
     </div>
     <p><a href="https://github.com/M0st8fa/Bugnitive">Bugnitive on GitHub</a> · MIT License · Built for authorized security testing.</p>
@@ -264,6 +267,66 @@
         try { localStorage.setItem('bugnitive-theme', 'light'); } catch (e) {}
       }
     });
+  })();
+</script>
+<script>
+  // Interactive checklist: toggle, persist across reloads, progress + reset.
+  (function () {
+    var card = document.querySelector('.card');
+    if (!card) return;
+    var boxes = Array.prototype.slice.call(card.querySelectorAll('input[type="checkbox"]'));
+    if (!boxes.length) return;
+
+    var KEY = 'bugnitive-checklist';
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+    function persist() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+
+    // Stable key per item: hash of its label text + an occurrence counter so
+    // duplicate labels don't collide.
+    function hash(s) { var h = 5381, i = s.length; while (i) { h = (h * 33) ^ s.charCodeAt(--i); } return (h >>> 0).toString(36); }
+    var seen = {};
+    boxes.forEach(function (box) {
+      var label = box.closest('label');
+      var txt = ((label ? label.textContent : '') || '').replace(/\s+/g, ' ').trim();
+      var base = hash(txt);
+      seen[base] = (seen[base] || 0) + 1;
+      var k = base + '-' + seen[base];
+      box.dataset.key = k;
+      if (saved[k]) box.checked = true;
+      box.addEventListener('change', function () {
+        if (box.checked) { saved[k] = 1; } else { delete saved[k]; }
+        persist();
+        update();
+      });
+    });
+
+    // Progress toolbar at the top of the card.
+    var bar = document.createElement('div');
+    bar.className = 'checklist-toolbar';
+    bar.innerHTML =
+      '<div class="progress"><span class="progress-bar"></span></div>' +
+      '<div class="progress-meta">' +
+        '<span class="progress-count"></span>' +
+        '<button type="button" class="checklist-reset">Reset</button>' +
+      '</div>';
+    card.insertBefore(bar, card.firstChild);
+
+    var fill = bar.querySelector('.progress-bar');
+    var count = bar.querySelector('.progress-count');
+    bar.querySelector('.checklist-reset').addEventListener('click', function () {
+      boxes.forEach(function (b) { b.checked = false; delete saved[b.dataset.key]; });
+      persist();
+      update();
+    });
+
+    function update() {
+      var done = boxes.filter(function (b) { return b.checked; }).length;
+      var pct = boxes.length ? Math.round(done / boxes.length * 100) : 0;
+      fill.style.width = pct + '%';
+      count.textContent = done + ' / ' + boxes.length + ' done (' + pct + '%)';
+    }
+    update();
   })();
 </script>
 </body>
