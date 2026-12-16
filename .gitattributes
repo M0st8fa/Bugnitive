@@ -1,0 +1,26 @@
+# Normalize line endings across platforms.
+# Shell scripts MUST be checked out with LF — CRLF breaks the shebang and
+# heredocs when run on Linux (the environment recon.sh/setup.sh target).
+* text=auto eol=lf
+
+*.sh   text eol=lf
+*.py   text eol=lf
+*.md   text eol=lf
+*.html text eol=lf
+*.css  text eol=lf
+*.json text eol=lf
+*.txt  text eol=lf
+*.yaml text eol=lf
+*.yml  text eol=lf
+*.jsonl text eol=lf
+
+# Binary assets — never normalize
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.zip  binary
+*.gz   binary
+*.woff binary
+*.woff2 binary

@@ -1,0 +1,22 @@
+# ── Secrets: never commit real provider keys (only *.example templates) ──
+keys.env
+**/keys.env
+*.env
+!*.env.example
+
+# ── Python caches ──
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ── Recon output / local scratch ──
+recon_*/
+*.log
+
+# ── OS / editor cruft ──
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

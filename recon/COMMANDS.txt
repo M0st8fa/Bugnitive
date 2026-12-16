@@ -1,0 +1,178 @@
+===============================================================================
+ Bugnitive — recon.sh  COMMAND CHEAT SHEET
+===============================================================================
+ Authorized testing only. Only run against targets you are explicitly permitted
+ to test (bug-bounty scope or signed authorization). Respect program rate limits
+ and out-of-scope rules.
+===============================================================================
+
+-------------------------------------------------------------------------------
+ 0. ONE-TIME SETUP
+-------------------------------------------------------------------------------
+# Install Go, all tools, wordlists and shell env (Ubuntu 20.04/22.04/24.04):
+sudo bash setup.sh
+source ~/.bashrc
+
+# Make the script executable:
+chmod +x recon.sh
+
+
+-------------------------------------------------------------------------------
+ 1. RUN recon FROM ANYWHERE  (global command)
+-------------------------------------------------------------------------------
+# Symlink the script into your PATH so you can call it as `recon`:
+sudo ln -s /path/to/Bugnitive/recon/recon.sh /usr/local/bin/recon
+
+# For a Bugnitive checkout, point the symlink at the recon/ folder instead:
+sudo ln -s "$(pwd)/recon.sh" /usr/local/bin/recon
+# (run that from inside the recon/ directory)
+
+# Now you can run it from any directory:
+recon -d example.com
+
+
+-------------------------------------------------------------------------------
+ 2. BASIC USAGE
+-------------------------------------------------------------------------------
+# Single domain (passive-leaning default pipeline):
+recon -d example.com
+
+# Multiple root domains from a file (one per line):
+recon -l targets.txt -o my_recon
+
+# Show full help / all options:
+recon --help
+
+
+-------------------------------------------------------------------------------
+ 3. RUN IN THE BACKGROUND  (long cloud scans)
+-------------------------------------------------------------------------------
+# Detach fully with nohup so it keeps running after you log out.
+# > recon.log 2>&1   -> send stdout+stderr to a log file
+# < /dev/null        -> detach stdin
+# &                  -> background the process
+nohup recon -d www.chemistwarehouse.com.au --nuclei --params --ports -D 10 -t 100 -r 200 -T 15 -o chemistwarehouse -v --skip-subfinder > recon.log 2>&1 < /dev/null &
+
+# Generic template:
+nohup recon -d <target> [OPTIONS] -o <outdir> > recon.log 2>&1 < /dev/null &
+
+# Watch progress live:
+tail -f recon.log
+
+# List background jobs / bring one to foreground:
+jobs
+fg %1
+
+# Alternative (survives SSH drop, lets you re-attach):
+tmux new -s recon
+recon -d example.com --nuclei --enrich
+#   detach: Ctrl-a then d     reattach: tmux attach -t recon
+
+
+-------------------------------------------------------------------------------
+ 4. RESUME AN INTERRUPTED RUN
+-------------------------------------------------------------------------------
+# Re-point at the existing output dir; completed stages are skipped.
+recon -d example.com --resume -o recon_20240601_120000
+
+
+-------------------------------------------------------------------------------
+ 5. MODULES (opt-in flags)
+-------------------------------------------------------------------------------
+# Content / directory discovery on live hosts (feroxbuster or ffuf):
+recon -d example.com --fuzz
+recon -d example.com --fuzz -W /opt/wordlists/SecLists/Discovery/Web-Content/raft-medium-directories.txt
+
+# Subdomain permutations + resolve (gotator/dnsgen + puredns/dnsx):
+recon -d example.com --permute
+
+# XSS candidate triage on reflected params (kxss) + verify (dalfox):
+recon -d example.com --dalfox
+
+# Host enrichment — CDN/WAF (cdncheck), TLS SANs (tlsx), ASN->CIDR (asnmap):
+recon -d example.com --enrich
+
+# Nuclei vulnerability scan:
+recon -d example.com --nuclei
+
+# Nuclei with your own interactsh server for OOB/blind checks:
+recon -d example.com --nuclei --oob https://your-interactsh-server.example
+
+# Secret scanning of JS/config (gitleaks):
+recon -d example.com --gitleaks
+
+# Hidden parameter discovery (arjun):
+recon -d example.com --params
+
+# Port scan (top 100, naabu):
+recon -d example.com --ports
+
+# Active open-redirect verification (multi-payload, incl. filter bypasses):
+recon -d example.com --test-redirects
+
+# CORS misconfig + exposed .git check:
+recon -d example.com --active-checks
+
+# Screenshots of live hosts (gowitness/aquatone):
+recon -d example.com --screenshots
+
+
+-------------------------------------------------------------------------------
+ 6. TUNING
+-------------------------------------------------------------------------------
+# -t threads | -r httpx rate/s | -D katana depth | -T timeout(s)
+recon -d example.com -t 100 -r 200 -D 10 -T 15
+
+# Custom DNS brute-force wordlist (-w) and content wordlist (-W):
+recon -d example.com -w /opt/wordlists/dns/best-dns-wordlist.txt --permute
+recon -d example.com --fuzz -W /opt/wordlists/web/raft-medium-directories.txt
+
+# Custom DNS resolvers (-R):
+recon -d example.com -R /opt/wordlists/dns/resolvers.txt --permute
+
+# Skip noisy/slow stages:
+recon -d example.com --skip-wayback --skip-gospider --skip-subfinder
+
+
+-------------------------------------------------------------------------------
+ 7. "KITCHEN SINK" EXAMPLES
+-------------------------------------------------------------------------------
+# Deep active hunt on one target:
+recon -d example.com --permute --fuzz --dalfox --enrich --nuclei --params --ports -t 100 -r 200 -D 10
+
+# Multi-domain program, backgrounded, with Slack summary:
+nohup recon -l scope.txt -o program_recon --nuclei --enrich --fuzz -t 100 --slack https://hooks.slack.com/services/XXX > recon.log 2>&1 < /dev/null &
+
+
+-------------------------------------------------------------------------------
+ 8. NOTIFICATIONS
+-------------------------------------------------------------------------------
+recon -d example.com --nuclei --slack   https://hooks.slack.com/services/XXX/YYY/ZZZ
+recon -d example.com --nuclei --discord https://discord.com/api/webhooks/XXX/YYY
+
+
+-------------------------------------------------------------------------------
+ 9. READING THE RESULTS
+-------------------------------------------------------------------------------
+# Everything lands under the output dir (default recon_<timestamp>/):
+#   subdomains/   all_subdomains.txt, interesting_subs.txt, cname_map.txt,
+#                 permutations_resolved.txt
+#   urls/         allurls.txt + classified buckets (xss_params, sqli_params,
+#                 lfi_params, redirect_ssrf, admin_panels, api_docs_endpoints...)
+#   httpx/        httpx200/401/403.txt, tech_summary.txt, server_summary.txt
+#   content/      all_found.txt           (--fuzz)
+#   enrich/       cdn_waf.txt, tls_sans.txt, cidr_ranges.txt   (--enrich)
+#   vuln/         nuclei_results.txt, open_redirect_confirmed.txt,
+#                 cors_misconfig.txt, git_exposure.txt, dalfox_results.txt,
+#                 kxss_reflected.txt, subdomain_takeover.txt
+#   leaks/        gitleaks_report.json, grep_secrets.txt   (--gitleaks)
+#   reports/      summary.md   <-- START HERE
+
+# Open the summary:
+cat recon_*/reports/summary.md
+
+# Quick wins to review first:
+cat recon_*/httpx/httpx403.txt         # 403s -> try bypass techniques
+cat recon_*/urls/redirect_ssrf.txt     # redirect/SSRF candidate params
+cat recon_*/vuln/nuclei_critical.txt   # critical/high nuclei hits
+===============================================================================

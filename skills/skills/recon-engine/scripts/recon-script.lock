@@ -1,0 +1,10 @@
+# Canonical source of recon.sh + setup.sh for the recon-engine skill.
+# The bundled copies in this directory are a vendored mirror of this repo; the
+# pre-hunt freshness check (recon_sync.py) compares them against it and updates
+# when stale. Do not edit recon.sh/setup.sh here by hand — change them upstream.
+repo = https://github.com/M0st8fa/Recon-Script
+branch = HEAD
+synced_commit = 4e1078185a9eb18f36bafdad21d038c23f8f70f7
+recon_sh_sha256 = 09718c8be8f77f0d28a3f33bee0867ec024993ceca22786df800e2996a618d54
+setup_sh_sha256 = daa259244f97e5655101063eb6f4808015ea9189adea274717db597a98074e89
+synced_at = 2026-10-23
